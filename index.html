@@ -1,0 +1,2070 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>脳汁ドバドバ！ドーパミン算数ラッシュ</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=M+PLUS+Rounded+1c:wght@700;900&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'M PLUS Rounded 1c', sans-serif;
+            background-color: #090d16;
+            color: #ffffff;
+            overflow-x: hidden;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+        input {
+            user-select: text;
+            -webkit-user-select: text;
+        }
+        .font-impact {
+            font-family: 'Dela Gothic One', cursive;
+        }
+        .font-cyber {
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        /* 画面シェイク演出 */
+        @keyframes screenShake {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            20% { transform: translate(-8px, 6px) rotate(-1.2deg); }
+            40% { transform: translate(8px, -6px) rotate(1.2deg); }
+            60% { transform: translate(-6px, -4px) rotate(-0.8deg); }
+            80% { transform: translate(6px, 4px) rotate(0.8deg); }
+        }
+        .shake {
+            animation: screenShake 0.28s cubic-bezier(.36,.07,.19,.97) both;
+        }
+
+        /* 超激しい画面シェイク（ガチャ大当たり用） */
+        @keyframes megaShake {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            10% { transform: translate(-18px, 14px) rotate(-3deg) scale(1.04); }
+            20% { transform: translate(18px, -14px) rotate(3deg) scale(1.04); }
+            30% { transform: translate(-15px, -12px) rotate(-2deg) scale(1.02); }
+            40% { transform: translate(15px, 12px) rotate(2deg) scale(1.02); }
+            50% { transform: translate(-12px, 10px) rotate(-1.5deg); }
+            60% { transform: translate(12px, -10px) rotate(1.5deg); }
+            70% { transform: translate(-8px, 6px); }
+            80% { transform: translate(8px, -6px); }
+        }
+        .mega-shake {
+            animation: megaShake 0.65s cubic-bezier(.36,.07,.19,.97) both;
+        }
+
+        /* 画面フラッシュ演出 */
+        @keyframes screenFlash {
+            0% { opacity: 0.85; }
+            100% { opacity: 0; }
+        }
+        .flash-overlay {
+            animation: screenFlash 0.35s ease-out forwards;
+        }
+
+        /* 衝撃波リング */
+        @keyframes shockwaveExpand {
+            0% { transform: translate(-50%, -50%) scale(0.1); opacity: 1; border-width: 12px; }
+            100% { transform: translate(-50%, -50%) scale(3.2); opacity: 0; border-width: 1px; }
+        }
+        .shockwave-ring {
+            position: fixed;
+            border-radius: 9999px;
+            border-style: solid;
+            pointer-events: none;
+            z-index: 35;
+            width: 180px;
+            height: 180px;
+            animation: shockwaveExpand 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* ポップアップズーム */
+        @keyframes popZoom {
+            0% { transform: scale(0.7); opacity: 0; }
+            60% { transform: scale(1.12); opacity: 1; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .animate-pop {
+            animation: popZoom 0.22s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        /* 神当たりカットインアニメーション */
+        @keyframes godCutinAnim {
+            0% { transform: scale(0.2) rotate(-15deg); opacity: 0; filter: brightness(2.5); }
+            15% { transform: scale(1.15) rotate(2deg); opacity: 1; filter: brightness(1.3); }
+            25% { transform: scale(1) rotate(0deg); opacity: 1; filter: brightness(1); }
+            85% { transform: scale(1.03) rotate(0deg); opacity: 1; }
+            100% { transform: scale(1.4); opacity: 0; }
+        }
+        .god-cutin-active {
+            animation: godCutinAnim 1.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        /* フィーバータイムの虹色オーラ */
+        @keyframes feverGlow {
+            0% { box-shadow: 0 0 25px #ff0080, inset 0 0 20px rgba(255, 0, 128, 0.3); border-color: #ff0080; }
+            33% { box-shadow: 0 0 35px #ffbe0b, inset 0 0 25px rgba(255, 190, 11, 0.3); border-color: #ffbe0b; }
+            66% { box-shadow: 0 0 35px #00f5d4, inset 0 0 25px rgba(0, 245, 212, 0.3); border-color: #00f5d4; }
+            100% { box-shadow: 0 0 25px #ff0080, inset 0 0 20px rgba(255, 0, 128, 0.3); border-color: #ff0080; }
+        }
+        .fever-mode-card {
+            animation: feverGlow 1.2s linear infinite;
+            background: linear-gradient(135deg, rgba(40, 12, 58, 0.92), rgba(15, 23, 42, 0.95));
+        }
+
+        /* ゲーミンググラデーション文字 */
+        .text-rainbow {
+            background: linear-gradient(90deg, #ffbe0b, #fb5607, #ff006e, #8338ec, #3a86ff, #00f5d4);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradientFlow 1.2s ease infinite;
+        }
+        @keyframes gradientFlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* 限界突破背景オーラパルス */
+        @keyframes overdriveBgPulse {
+            0%, 100% { background-color: #090d16; }
+            50% { background-color: #1e0b2e; }
+        }
+        .overdrive-bg {
+            animation: overdriveBgPulse 0.6s ease-in-out infinite;
+        }
+
+        /* レーザー閃光ライン演出 */
+        @keyframes laserSlash {
+            0% { transform: translate(-50%, -50%) rotate(var(--rot)) scaleX(0); opacity: 1; }
+            40% { transform: translate(-50%, -50%) rotate(var(--rot)) scaleX(1.5); opacity: 1; }
+            100% { transform: translate(-50%, -50%) rotate(var(--rot)) scaleX(1.8); opacity: 0; }
+        }
+        .laser-line {
+            position: fixed;
+            height: 6px;
+            width: 140vw;
+            pointer-events: none;
+            z-index: 38;
+            box-shadow: 0 0 20px currentColor, 0 0 40px #ffffff;
+            animation: laserSlash 0.42s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* フローティングスコアテキスト */
+        @keyframes floatUp {
+            0% { transform: translate(-50%, 0) scale(0.8); opacity: 1; }
+            100% { transform: translate(-50%, -85px) scale(1.35); opacity: 0; }
+        }
+        .floating-text {
+            position: absolute;
+            pointer-events: none;
+            animation: floatUp 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            z-index: 40;
+        }
+
+        /* テンキーボタンの押し心地 */
+        .num-btn {
+            background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+            box-shadow: 0 4px 0 #020617, inset 0 1px 0 rgba(255,255,255,0.15);
+            transition: transform 0.05s, box-shadow 0.05s;
+        }
+        .num-btn:active {
+            transform: translateY(4px);
+            box-shadow: 0 0 0 #020617, inset 0 1px 0 rgba(255,255,255,0.1);
+        }
+
+        /* ド派手コンボポップアップ演出 */
+        @keyframes comboBoom {
+            0% { transform: translate(-50%, -50%) scale(0.3) rotate(-10deg); opacity: 0; }
+            25% { transform: translate(-50%, -50%) scale(1.35) rotate(3deg); opacity: 1; }
+            45% { transform: translate(-50%, -50%) scale(1.0) rotate(0deg); opacity: 1; }
+            85% { transform: translate(-50%, -65%) scale(1.05); opacity: 1; }
+            100% { transform: translate(-50%, -95%) scale(1.25); opacity: 0; }
+        }
+        .combo-boom-anim {
+            position: fixed;
+            left: 50%;
+            top: 42%;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            z-index: 45;
+            animation: comboBoom 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* ガチャ回転演出 */
+        @keyframes gachaSpin {
+            0% { transform: scale(0.8) rotate(0deg); }
+            50% { transform: scale(1.25) rotate(180deg); }
+            100% { transform: scale(1) rotate(360deg); }
+        }
+        .gacha-spinning {
+            animation: gachaSpin 0.55s ease-in-out infinite;
+        }
+
+        /* パーティクル用キャンバス */
+        #fxCanvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 30;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-between p-2.5 sm:p-4 relative">
+
+    <!-- 画面フラッシュ用オーバーレイ -->
+    <div id="flashLayer" class="fixed inset-0 pointer-events-none z-40 opacity-0 bg-white"></div>
+
+    <!-- 花火・紙吹雪・閃光エフェクト用Canvas -->
+    <canvas id="fxCanvas"></canvas>
+
+    <!-- ド派手コンボ表示コンテナ -->
+    <div id="comboPopupLayer" class="fixed inset-0 pointer-events-none z-45"></div>
+
+    <!-- フィーバー発動時の全画面カットイン演出 -->
+    <div id="feverCutinOverlay" class="fixed inset-0 z-50 hidden flex-col items-center justify-center bg-black/75 backdrop-blur-xs pointer-events-none p-4">
+        <div id="feverCutinCard" class="w-full max-w-lg rounded-3xl p-6 sm:p-8 text-center border-4 border-amber-300 bg-gradient-to-br from-fuchsia-900 via-amber-700 to-cyan-900 shadow-[0_0_80px_rgba(255,215,0,0.95)] relative overflow-hidden">
+            <div id="cutinSubTitle" class="text-xs sm:text-sm font-black tracking-[0.25em] text-amber-200 mb-1 animate-bounce">
+                ★☆★ AUTO FEVER OVERDRIVE ★☆★
+            </div>
+            <h2 id="cutinMainTitle" class="font-impact text-4xl sm:text-6xl text-rainbow drop-shadow-[0_4px_12px_rgba(0,0,0,0.9)] leading-tight my-2">
+                FEVER RUSH!!<br>自動覚醒モード!!
+            </h2>
+            <div id="cutinAssistBadge" class="inline-block my-2 px-5 py-1.5 rounded-2xl bg-black/60 border-2 border-amber-300 font-impact text-base sm:text-xl text-amber-300">
+                🤖 爆速ロボ：スコア＆時間ブースト発動！
+            </div>
+        </div>
+    </div>
+
+    <!-- キャラガチャモーダル -->
+    <div id="gachaModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-md p-3">
+        <div class="w-full max-w-md bg-slate-900 border-2 border-amber-400 rounded-3xl p-5 text-center shadow-[0_0_60px_rgba(251,191,36,0.4)] relative">
+            <button id="closeGachaBtn" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold cursor-pointer">✕</button>
+            <div class="text-xs font-bold text-amber-300 tracking-widest mb-1">CHARACTER GACHA</div>
+            <h2 class="font-impact text-2xl sm:text-3xl text-rainbow mb-2">脳汁アシストガチャ</h2>
+            <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-slate-950 border border-amber-500/50 text-xs sm:text-sm mb-3">
+                <span class="text-slate-400">所持スコア:</span>
+                <span id="gachaBankDisplay" class="font-cyber font-black text-amber-300">0</span>
+                <span class="text-amber-300 font-bold">PTS</span>
+            </div>
+
+            <!-- 排出結果表示エリア -->
+            <div id="gachaResultBox" class="my-3 min-h-[190px] max-h-[250px] overflow-y-auto rounded-2xl bg-slate-950/90 border-2 border-slate-700 p-4 flex flex-col items-center justify-center">
+                <div id="gachaCapsuleIcon" class="text-6xl mb-2">🔮</div>
+                <div id="gachaRarityBadge" class="hidden px-3 py-0.5 rounded-full text-xs font-black tracking-wider mb-1">LR</div>
+                <div id="gachaCharName" class="font-impact text-xl text-white">1回 1,000 PTS で召喚！</div>
+                <p id="gachaCharPerk" class="text-xs text-slate-400 mt-1">最高レアLRは「完全オート計算」の禁断能力持ち！</p>
+                <div id="multiGachaList" class="hidden w-full grid grid-cols-5 gap-1.5 mt-2"></div>
+            </div>
+
+            <!-- 排出確率表記 -->
+            <div class="grid grid-cols-6 gap-1 text-[9px] font-bold bg-slate-950/70 p-2 rounded-xl border border-slate-800 mb-2">
+                <div class="text-slate-400">N:58.3999%</div>
+                <div class="text-cyan-300">R:28%</div>
+                <div class="text-purple-400">SR:10%</div>
+                <div class="text-amber-300">SSR:3%</div>
+                <div class="text-pink-400">UR:0.6%</div>
+                <div class="text-rainbow">LR:0.0001%</div>
+            </div>
+
+            <!-- 天井（LR確定）カウンター表示 -->
+            <div class="mb-3 bg-slate-950/90 border border-amber-400/50 rounded-xl p-2">
+                <div class="flex items-center justify-between text-[11px] font-bold mb-1">
+                    <span class="text-amber-300">👑 LR確定天井まで</span>
+                    <span id="pityCounterText" class="font-cyber text-white">あと 1000 連 (0/1000)</span>
+                </div>
+                <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+                    <div id="pityBar" class="h-full w-0 bg-gradient-to-r from-amber-400 via-pink-500 to-cyan-400 transition-all duration-200"></div>
+                </div>
+            </div>
+
+            <!-- 単発・10連・100連・1000連ガチャボタン -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
+                <button id="pullGacha1Btn" class="py-2.5 px-1.5 rounded-2xl bg-gradient-to-b from-cyan-500 to-blue-600 hover:brightness-110 active:scale-95 disabled:opacity-40 text-white font-impact text-xs shadow-lg cursor-pointer transition">
+                    1回引く<br><span class="text-[9px] font-cyber">1,000 PTS</span>
+                </button>
+                <button id="pullGacha10Btn" class="py-2.5 px-1.5 rounded-2xl bg-gradient-to-b from-amber-400 to-orange-600 hover:brightness-110 active:scale-95 disabled:opacity-40 text-slate-950 font-impact text-xs shadow-lg cursor-pointer transition">
+                    🔥 10連<br><span class="text-[9px] font-cyber">10,000 PTS</span>
+                </button>
+                <button id="pullGacha100Btn" class="py-2.5 px-1.5 rounded-2xl bg-gradient-to-r from-pink-500 via-purple-600 to-indigo-600 hover:brightness-110 active:scale-95 disabled:opacity-40 text-white font-impact text-xs shadow-lg cursor-pointer transition">
+                    🌈 100連<br><span class="text-[9px] font-cyber">100,000 PTS</span>
+                </button>
+                <button id="pullGacha1000Btn" class="py-2.5 px-1.5 rounded-2xl bg-gradient-to-r from-amber-300 via-rose-500 to-indigo-600 hover:brightness-110 active:scale-95 disabled:opacity-40 text-white font-impact text-xs border border-amber-200 shadow-[0_0_15px_rgba(251,191,36,0.5)] cursor-pointer transition">
+                    👑 1000連<br><span class="text-[9px] font-cyber">LR1体確定!</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- プロフィール＆称号＆シリアルコード設定モーダル -->
+    <div id="profileModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-md p-3">
+        <div class="w-full max-w-md bg-slate-900 border-2 border-cyan-400 rounded-3xl p-5 shadow-2xl relative">
+            <button id="closeProfileBtn" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold cursor-pointer">✕</button>
+            <div class="text-xs font-bold text-cyan-300 tracking-widest mb-1 text-center">PLAYER PROFILE & CODE</div>
+            <h2 class="font-impact text-2xl text-white text-center mb-3">プロフィール・コード入力</h2>
+
+            <div class="space-y-3.5">
+                <div>
+                    <label class="block text-xs font-bold text-slate-300 mb-1">プレイヤー名（最大10文字）</label>
+                    <div class="flex gap-2">
+                        <input id="playerNameInput" type="text" maxlength="10" placeholder="名前を入力..." class="flex-1 px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white font-bold text-sm focus:outline-none focus:border-cyan-400">
+                        <button id="saveNameBtn" class="px-4 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-impact text-sm cursor-pointer">保存</button>
+                    </div>
+                </div>
+
+                <!-- シリアルコード入力欄 -->
+                <div class="p-3 rounded-2xl bg-slate-950/90 border border-amber-500/50">
+                    <label class="block text-xs font-bold text-amber-300 mb-1">🎁 シリアルコード入力</label>
+                    <div class="flex gap-2">
+                        <input id="serialCodeInput" type="text" placeholder="コードを入力 (例: GODMATH2026)" class="flex-1 px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-amber-200 font-cyber text-xs uppercase focus:outline-none focus:border-amber-400">
+                        <button id="redeemCodeBtn" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-amber-400 to-pink-500 hover:brightness-110 text-slate-950 font-impact text-xs cursor-pointer">受取</button>
+                    </div>
+                    <p id="serialFeedback" class="text-[11px] font-bold text-emerald-400 mt-1 min-h-[16px]"></p>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-amber-300 mb-1">🎖 装備する称号を選択（タップで変更）</label>
+                    <div id="titleListContainer" class="max-h-40 overflow-y-auto space-y-1.5 pr-1">
+                        <!-- JSで動的生成 -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 上部ステータスバー（コンパクト化） -->
+    <header class="w-full max-w-xl z-20">
+        <div class="flex items-center justify-between gap-2 bg-slate-900/90 border border-slate-700/80 rounded-2xl px-3 py-2 shadow-xl backdrop-blur-md">
+            <!-- スコア -->
+            <div class="flex flex-col">
+                <span class="text-[10px] font-bold text-cyan-400 tracking-wider">SCORE</span>
+                <span id="scoreDisplay" class="font-cyber text-lg sm:text-2xl font-black text-white tracking-tight">0</span>
+            </div>
+
+            <!-- プレイヤー名＆称号バッジ -->
+            <div class="flex flex-col items-center text-center">
+                <span id="headerPlayerName" class="text-[11px] font-bold text-slate-300">脳汁チャレンジャー</span>
+                <div id="rankBadge" class="px-2.5 py-0.5 rounded-full bg-slate-800 border border-amber-500/50 text-xs font-impact text-amber-300 tracking-wider">
+                    駆け出し計算士
+                </div>
+            </div>
+
+            <!-- 貯蓄スコア & 音切替 -->
+            <div class="flex items-center gap-2">
+                <div class="flex flex-col items-end">
+                    <span class="text-[10px] font-bold text-amber-400 tracking-wider">BANK PTS</span>
+                    <span id="bankScoreDisplay" class="font-cyber text-sm sm:text-lg font-black text-amber-300">0</span>
+                </div>
+                <button id="soundBtn" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-base cursor-pointer" title="効果音切替">
+                    🔊
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- メインゲームエリア -->
+    <main id="gameArea" class="w-full max-w-xl my-auto py-1.5 z-20 flex flex-col items-center">
+
+        <!-- スタート画面 -->
+        <div id="startScreen" class="w-full bg-slate-900/95 border-2 border-cyan-500/50 rounded-3xl p-4 sm:p-6 text-center shadow-2xl">
+            <!-- プロフィール＆ガチャ上段バー -->
+            <div class="flex items-center justify-between gap-2 mb-3 bg-slate-950/80 p-2.5 rounded-2xl border border-slate-800">
+                <button id="openProfileBtn" class="flex items-center gap-2 text-left hover:bg-slate-800/80 px-2.5 py-1.5 rounded-xl transition cursor-pointer">
+                    <span class="text-xl">🪪</span>
+                    <div>
+                        <div id="startPlayerName" class="text-xs font-black text-white">脳汁チャレンジャー</div>
+                        <div id="startPlayerTitle" class="text-[10px] font-impact text-amber-300">🎖 駆け出し計算士</div>
+                    </div>
+                    <span class="text-[10px] text-cyan-400 underline ml-1">編集</span>
+                </button>
+
+                <button id="openGachaBtn" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-pink-600 hover:brightness-110 active:scale-95 text-white font-impact text-xs sm:text-sm shadow-md cursor-pointer flex items-center gap-1.5">
+                    <span>🔮 キャラガチャ</span>
+                    <span class="bg-black/40 px-1.5 py-0.5 rounded text-[10px] font-cyber" id="gachaCountHint">0回分</span>
+                </button>
+            </div>
+
+            <h1 class="font-impact text-3xl sm:text-4xl text-rainbow tracking-wider leading-tight mb-1">
+                ドーパミン算数ラッシュ
+            </h1>
+            <p class="text-slate-300 text-xs mb-3">
+                制限時間40秒！ゲージ100%で<span class="text-amber-300 font-bold">自動FEVER発動！</span>貯めたスコアで強力キャラを召喚しよう！
+            </p>
+
+            <!-- アシストキャラ選択（所持キャラ一覧） -->
+            <div class="mb-3.5 text-left">
+                <div class="text-xs font-bold text-cyan-300 mb-1.5 px-1 flex items-center justify-between">
+                    <span>🤝 アシストキャラ選択（所持: <span id="ownedCountText">1/23</span>体）</span>
+                    <span class="text-[10px] text-amber-300 font-bold">LR排出率0.0001%！</span>
+                </div>
+                <div id="assistGrid" class="grid grid-cols-4 gap-1.5 max-h-[175px] overflow-y-auto pr-0.5">
+                    <!-- JSで動的生成 -->
+                </div>
+            </div>
+
+            <!-- 難易度選択 -->
+            <div class="mb-4 text-left">
+                <div class="text-xs font-bold text-slate-400 mb-1 px-1">🔥 難易度セレクト</div>
+                <div class="grid grid-cols-3 gap-2">
+                    <button data-diff="easy" class="diff-btn py-2 px-2 rounded-2xl border-2 border-emerald-400 bg-emerald-500/20 text-emerald-300 font-bold text-xs cursor-pointer transition text-center">
+                        🌱 イージー<br><span class="text-[10px] opacity-80">1桁たし・ひき</span>
+                    </button>
+                    <button data-diff="normal" class="diff-btn py-2 px-2 rounded-2xl border-2 border-slate-700 bg-slate-800/80 text-slate-300 hover:border-cyan-400 font-bold text-xs cursor-pointer transition text-center">
+                        ⚡ ノーマル<br><span class="text-[10px] opacity-80">四則演算ミックス</span>
+                    </button>
+                    <button data-diff="hard" class="diff-btn py-2 px-2 rounded-2xl border-2 border-slate-700 bg-slate-800/80 text-slate-300 hover:border-pink-500 font-bold text-xs cursor-pointer transition text-center">
+                        👑 ハード<br><span class="text-[10px] opacity-80">2桁暗算バトル</span>
+                    </button>
+                </div>
+            </div>
+
+            <button id="startBtn" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-amber-400 via-pink-500 to-indigo-500 hover:brightness-110 active:scale-95 text-white font-impact text-2xl tracking-widest shadow-[0_0_30px_rgba(236,72,153,0.6)] cursor-pointer transition">
+                40秒 RUSH START!!
+            </button>
+        </div>
+
+        <!-- プレイ画面（初期非表示） -->
+        <div id="playScreen" class="hidden w-full flex-col items-center gap-2">
+            <!-- アシストキャラ＆見やすい残り時間バー（画面中央寄りに配置して確実に見える！） -->
+            <div class="w-full grid grid-cols-12 gap-2 items-stretch">
+                <!-- アシストキャラ情報 -->
+                <div id="assistBanner" class="col-span-7 bg-slate-900/95 border border-cyan-500/40 rounded-2xl px-3 py-1.5 flex items-center gap-2 shadow-md">
+                    <span id="activeAssistIcon" class="text-2xl">🤖</span>
+                    <div class="min-w-0 flex-1">
+                        <div class="flex items-center gap-1">
+                            <span id="activeAssistRarity" class="text-[9px] font-black px-1 rounded bg-slate-700 text-slate-200">N</span>
+                            <span id="activeAssistName" class="font-impact text-xs text-cyan-300 truncate">見習いロボ</span>
+                        </div>
+                        <div id="activeAssistPerk" class="text-[10px] text-slate-300 truncate">ゲージ増加 +20%</div>
+                    </div>
+                </div>
+
+                <!-- 残り時間（画面中央寄りで絶対に見切れない位置！） -->
+                <div class="col-span-5 bg-slate-900/95 border-2 border-amber-400/80 rounded-2xl px-2.5 py-1 flex flex-col items-center justify-center shadow-[0_0_15px_rgba(251,191,36,0.25)]">
+                    <span class="text-[9px] font-black text-amber-300 tracking-widest">⏱ TIME LEFT</span>
+                    <span id="timeDisplay" class="font-cyber text-2xl sm:text-3xl font-black text-white leading-none">40.0</span>
+                </div>
+            </div>
+
+            <!-- 自動フィーバーゲージバー -->
+            <div class="w-full bg-slate-900/90 border border-slate-700 rounded-2xl p-2 shadow-lg">
+                <div class="flex items-center justify-between text-[11px] font-bold mb-1 px-1">
+                    <span id="feverLabel" class="text-pink-400 tracking-wider">⚡ AUTO FEVER GAUGE (100%で自動覚醒！)</span>
+                    <span id="comboText" class="font-cyber text-amber-300 text-xs sm:text-sm font-black">0 COMBO</span>
+                </div>
+                <div class="w-full h-3.5 bg-slate-950 rounded-full overflow-hidden border border-slate-800 p-0.5">
+                    <div id="feverBar" class="h-full w-0 rounded-full bg-gradient-to-r from-cyan-400 via-fuchsia-500 to-amber-400 transition-all duration-150"></div>
+                </div>
+            </div>
+
+            <!-- 問題表示カード -->
+            <div id="problemCard" class="w-full bg-slate-900/95 border-2 border-slate-700 rounded-3xl p-4 sm:p-5 text-center shadow-2xl relative overflow-hidden transition-colors duration-200">
+                <div id="praiseBanner" class="h-5 text-xs sm:text-sm font-impact tracking-widest text-amber-300 mb-1">
+                    READY... GO!!
+                </div>
+
+                <!-- 数式 -->
+                <div id="questionText" class="font-cyber text-4xl sm:text-6xl font-black text-white tracking-wider my-1 drop-shadow-[0_4px_12px_rgba(0,0,0,0.8)]">
+                    7 + 8 = ?
+                </div>
+
+                <!-- 入力中の答え表示枠 -->
+                <div class="mt-2 flex justify-center">
+                    <div id="answerBox" class="min-w-[140px] h-12 sm:h-14 px-5 rounded-2xl bg-slate-950 border-2 border-cyan-400/80 flex items-center justify-center shadow-inner">
+                        <span id="userInputDisplay" class="font-cyber text-3xl sm:text-4xl font-black text-cyan-300 tracking-widest animate-pulse">_</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- カスタム巨大テンキー（スマホ爆速タップ用） -->
+            <div class="w-full grid grid-cols-3 gap-2 mt-0.5">
+                <button data-num="1" class="num-btn py-3 sm:py-3.5 rounded-2xl font-cyber text-2xl font-black text-white cursor-pointer">1</button>
+                <button data-num="2" class="num-btn py-3 sm:py-3.5 rounded-2xl font-cyber text-2xl font-black text-white cursor-pointer">2</button>
+                <button data-num="3" class="num-btn py-3 sm:py-3.5 rounded-2xl font-cyber text-2xl font-black text-white cursor-pointer">3</button>
+                <button data-num="4" class="num-btn py-3 sm:py-3.5 rounded-2xl font-cyber text-2xl font-black text-white cursor-pointer">4</button>
+                <button data-num="5" class="num-btn py-3 sm:py-3.5 rounded-2xl font-cyber text-2xl font-black text-white cursor-pointer">5</button>
+                <button data-num="6" class="num-btn py-3 sm:py-3.5 rounded-2xl font-cyber text-2xl font-black text-white cursor-pointer">6</button>
+                <button data-num="7" class="num-btn py-3 sm:py-3.5 rounded-2xl font-cyber text-2xl font-black text-white cursor-pointer">7</button>
+                <button data-num="8" class="num-btn py-3 sm:py-3.5 rounded-2xl font-cyber text-2xl font-black text-white cursor-pointer">8</button>
+                <button data-num="9" class="num-btn py-3 sm:py-3.5 rounded-2xl font-cyber text-2xl font-black text-white cursor-pointer">9</button>
+                <button id="clearBtn" class="py-3 sm:py-3.5 rounded-2xl bg-rose-950/90 hover:bg-rose-900 border border-rose-700/60 font-bold text-sm sm:text-base text-rose-300 active:translate-y-1 cursor-pointer">クリア</button>
+                <button data-num="0" class="num-btn py-3 sm:py-3.5 rounded-2xl font-cyber text-2xl font-black text-white cursor-pointer">0</button>
+                <button id="skipBtn" class="py-3 sm:py-3.5 rounded-2xl bg-slate-800 hover:bg-slate-700 border border-slate-600/60 font-bold text-xs sm:text-sm text-slate-300 active:translate-y-1 cursor-pointer">パス ⏭</button>
+            </div>
+        </div>
+
+        <!-- リザルト画面（初期非表示） -->
+        <div id="resultScreen" class="hidden w-full bg-slate-900/95 border-2 border-amber-400/70 rounded-3xl p-5 sm:p-7 text-center shadow-2xl animate-pop">
+            <div class="text-xs font-bold text-amber-300 tracking-widest mb-1">TIME UP!! RESULT</div>
+            <h2 id="finalRankTitle" class="font-impact text-3xl sm:text-4xl text-rainbow mb-3">
+                音速の計算マスター
+            </h2>
+
+            <div class="bg-slate-950/90 rounded-2xl p-4 border border-slate-800 mb-4 space-y-2.5">
+                <div>
+                    <span class="text-xs text-slate-400 block">今回の獲得スコア（BANKに加算！）</span>
+                    <span id="finalScore" class="font-cyber text-3xl sm:text-5xl font-black text-white">0</span>
+                </div>
+                <div class="text-xs font-bold text-amber-300">
+                    💰 現在の貯蓄BANK合計: <span id="resultBankTotal" class="font-cyber text-base">0</span> PTS
+                </div>
+                <div class="grid grid-cols-3 gap-2 pt-2.5 border-t border-slate-800 text-xs">
+                    <div>
+                        <span class="text-slate-400 block">正解数</span>
+                        <span id="finalSolved" class="font-cyber text-base font-bold text-emerald-400">0問</span>
+                    </div>
+                    <div>
+                        <span class="text-slate-400 block">最大コンボ</span>
+                        <span id="finalMaxCombo" class="font-cyber text-base font-bold text-amber-300">0</span>
+                    </div>
+                    <div>
+                        <span class="text-slate-400 block">自動FEVER</span>
+                        <span id="finalFeverCount" class="font-cyber text-base font-bold text-pink-400">0回</span>
+                    </div>
+                </div>
+            </div>
+
+            <p id="finalComment" class="text-xs sm:text-sm text-slate-300 mb-4 leading-relaxed">
+                すごい集中力だ！貯まったスコアでキャラガチャを回そう！
+            </p>
+
+            <div class="grid grid-cols-2 gap-2.5 mb-2.5">
+                <button id="resultGachaBtn" class="py-3 rounded-2xl bg-gradient-to-r from-amber-500 to-pink-600 hover:brightness-110 text-white font-impact text-base shadow-lg cursor-pointer">
+                    🔮 ガチャを引く
+                </button>
+                <button id="retryBtn" class="py-3 rounded-2xl bg-gradient-to-r from-emerald-400 to-cyan-500 hover:brightness-110 text-slate-950 font-impact text-base shadow-lg cursor-pointer">
+                    🔥 もう一度！
+                </button>
+            </div>
+            <button id="backTitleBtn" class="w-full py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold text-xs cursor-pointer">
+                タイトル・キャラ編成に戻る
+            </button>
+        </div>
+
+    </main>
+
+    <!-- フッター -->
+    <footer class="w-full text-center text-slate-500 text-[11px] z-20 pb-0.5">
+        PCキーボードの数字キーでも爆速入力できます
+    </footer>
+
+    <script>
+        // レアリティ定義
+        const RARITY_CONFIG = {
+            N:   { label: 'N',   border: 'border-slate-500',  badgeBg: 'bg-slate-700 text-slate-200', text: 'text-slate-200' },
+            R:   { label: 'R',   border: 'border-cyan-400',   badgeBg: 'bg-cyan-600 text-white',      text: 'text-cyan-300' },
+            SR:  { label: 'SR',  border: 'border-purple-400', badgeBg: 'bg-purple-600 text-white',    text: 'text-purple-300' },
+            SSR: { label: 'SSR', border: 'border-amber-400',  badgeBg: 'bg-amber-500 text-slate-950', text: 'text-amber-300' },
+            UR:  { label: 'UR',  border: 'border-pink-400',   badgeBg: 'bg-gradient-to-r from-pink-500 via-amber-400 to-cyan-400 text-slate-950', text: 'text-rainbow' },
+            LR:  { label: 'LR',  border: 'border-amber-200',  badgeBg: 'bg-gradient-to-r from-amber-300 via-rose-500 to-indigo-500 text-white', text: 'text-rainbow' }
+        };
+
+        // 全23体のアシストキャラ（激渋LR 0.0001%！個性豊かな新キャラ＆貯蓄スコア全消滅のネタLR実装！）
+        const ASSIST_ROSTER = [
+            {
+                id: 'robo_n',
+                rarity: 'N',
+                icon: '🤖',
+                name: '見習いロボ',
+                perkText: 'ゲージ増加 +20%',
+                gaugeMult: 1.2,
+                scoreMult: 1.0,
+                feverScoreMult: 2.0,
+                comboStep: 1,
+                critChance: 0,
+                critMult: 1.0,
+                feverDurationMult: 1.0,
+                startGauge: 0,
+                noGaugePenalty: false,
+                autoSolveMs: 0,
+                unlockTitle: 'ロボの相棒'
+            },
+            {
+                id: 'slime_n',
+                rarity: 'N',
+                icon: '💧',
+                name: 'ぷるぷるスライム',
+                perkText: '獲得スコア +15%',
+                gaugeMult: 1.0,
+                scoreMult: 1.15,
+                feverScoreMult: 2.0,
+                comboStep: 1,
+                critChance: 0,
+                critMult: 1.0,
+                feverDurationMult: 1.0,
+                startGauge: 0,
+                noGaugePenalty: false,
+                autoSolveMs: 0,
+                unlockTitle: 'スライム使い'
+            },
+            {
+                id: 'chick_n',
+                rarity: 'N',
+                icon: '🐥',
+                name: '計算ピヨコ',
+                perkText: '初期ゲージ 30% スタート',
+                gaugeMult: 1.05,
+                scoreMult: 1.05,
+                feverScoreMult: 2.0,
+                comboStep: 1,
+                critChance: 0,
+                critMult: 1.0,
+                feverDurationMult: 1.0,
+                startGauge: 30,
+                noGaugePenalty: false,
+                autoSolveMs: 0,
+                unlockTitle: 'ピヨピヨ暗算'
+            },
+            {
+                id: 'tanuki_n',
+                rarity: 'N',
+                icon: '🦝',
+                name: 'そろばんタヌキ',
+                perkText: '15%確率でクリティカル(スコア2倍)',
+                gaugeMult: 1.05,
+                scoreMult: 1.05,
+                feverScoreMult: 2.0,
+                comboStep: 1,
+                critChance: 0.15,
+                critMult: 2.0,
+                feverDurationMult: 1.0,
+                startGauge: 0,
+                noGaugePenalty: false,
+                autoSolveMs: 0,
+                unlockTitle: '葉っぱそろばん'
+            },
+            {
+                id: 'hamster_n',
+                rarity: 'N',
+                icon: '🐹',
+                name: '回し車ハムスター',
+                perkText: 'ゲージ増加 +25%',
+                gaugeMult: 1.25,
+                scoreMult: 1.05,
+                feverScoreMult: 2.0,
+                comboStep: 1,
+                critChance: 0,
+                critMult: 1.0,
+                feverDurationMult: 1.0,
+                startGauge: 10,
+                noGaugePenalty: false,
+                autoSolveMs: 0,
+                unlockTitle: '爆速ハムちゃん'
+            },
+            {
+                id: 'dog_r',
+                rarity: 'R',
+                icon: '🐕',
+                name: '爆走シバ犬',
+                perkText: 'ゲージ +35%＆スコア +15%',
+                gaugeMult: 1.35,
+                scoreMult: 1.15,
+                feverScoreMult: 2.2,
+                comboStep: 1,
+                critChance: 0.05,
+                critMult: 2.0,
+                feverDurationMult: 1.0,
+                startGauge: 0,
+                noGaugePenalty: false,
+                autoSolveMs: 0,
+                unlockTitle: '爆走ワンワン'
+            },
+            {
+                id: 'owl_r',
+                rarity: 'R',
+                icon: '🦉',
+                name: '叡智のフクロウ',
+                perkText: '25%確率でクリティカル(スコア2.5倍)',
+                gaugeMult: 1.15,
+                scoreMult: 1.15,
+                feverScoreMult: 2.3,
+                comboStep: 1,
+                critChance: 0.25,
+                critMult: 2.5,
+                feverDurationMult: 1.0,
+                startGauge: 0,
+                noGaugePenalty: false,
+                autoSolveMs: 0,
+                unlockTitle: '叡智の観測者'
+            },
+            {
+                id: 'ninja_r',
+                rarity: 'R',
+                icon: '🥷',
+                name: '疾風ニンジャ',
+                perkText: '1問正解ごとに +2 COMBO 加速！',
+                gaugeMult: 1.25,
+                scoreMult: 1.15,
+                feverScoreMult: 2.3,
+                comboStep: 2,
+                critChance: 0.1,
+                critMult: 2.0,
+                feverDurationMult: 1.0,
+                startGauge: 0,
+                noGaugePenalty: false,
+                autoSolveMs: 0,
+                unlockTitle: '暗算忍法帖'
+            },
+            {
+                id: 'gorilla_r',
+                rarity: 'R',
+                icon: '🦍',
+                name: '筋肉ドラミングゴリラ',
+                perkText: 'パワーゴリ押し！常時スコア +30%',
+                gaugeMult: 1.15,
+                scoreMult: 1.3,
+                feverScoreMult: 2.5,
+                comboStep: 1,
+                critChance: 0.2,
+                critMult: 2.2,
+                feverDurationMult: 1.0,
+                startGauge: 15,
+                noGaugePenalty: false,
+                autoSolveMs: 0,
+                unlockTitle: 'ウホウホ暗算王'
+            },
+            {
+                id: 'neko_sr',
+                rarity: 'SR',
+                icon: '🐱',
+                name: '招き黄金ネコ',
+                perkText: '常時スコア1.5倍＆FEVER3.0倍',
+                gaugeMult: 1.25,
+                scoreMult: 1.5,
+                feverScoreMult: 3.0,
+                comboStep: 1,
+                critChance: 0.15,
+                critMult: 2.0,
+                feverDurationMult: 1.1,
+                startGauge: 20,
+                noGaugePenalty: false,
+                autoSolveMs: 0,
+                unlockTitle: '黄金の招き主'
+            },
+            {
+                id: 'cyber_sr',
+                rarity: 'SR',
+                icon: '🦾',
+                name: 'サイバーMk-II',
+                perkText: 'ゲージ +65%＆ミス無効＆初期50%',
+                gaugeMult: 1.65,
+                scoreMult: 1.3,
+                feverScoreMult: 2.6,
+                comboStep: 1,
+                critChance: 0.1,
+                critMult: 2.0,
+                feverDurationMult: 1.15,
+                startGauge: 50,
+                noGaugePenalty: true,
+                autoSolveMs: 0,
+                unlockTitle: '電脳サイボーグ'
+            },
+            {
+                id: 'witch_sr',
+                rarity: 'SR',
+                icon: '🧙‍♀️',
+                name: '星詠みの魔女',
+                perkText: 'FEVER持続時間 1.5倍＆スコア1.4倍',
+                gaugeMult: 1.35,
+                scoreMult: 1.4,
+                feverScoreMult: 2.8,
+                comboStep: 1,
+                critChance: 0.2,
+                critMult: 2.5,
+                feverDurationMult: 1.5,
+                startGauge: 25,
+                noGaugePenalty: true,
+                autoSolveMs: 0,
+                unlockTitle: '星屑の演算魔女'
+            },
+            {
+                id: 'pirate_sr',
+                rarity: 'SR',
+                icon: '🏴‍☠️',
+                name: 'ギャンブル海賊王',
+                perkText: '35%確率で4倍クリティカルのロマン砲！',
+                gaugeMult: 1.3,
+                scoreMult: 1.35,
+                feverScoreMult: 3.2,
+                comboStep: 1,
+                critChance: 0.35,
+                critMult: 4.0,
+                feverDurationMult: 1.1,
+                startGauge: 30,
+                noGaugePenalty: false,
+                autoSolveMs: 0,
+                unlockTitle: '一攫千金の海賊'
+            },
+            {
+                id: 'dragon_ssr',
+                rarity: 'SSR',
+                icon: '🐉',
+                name: '雷鳴の黄金龍',
+                perkText: '40%確率で超クリティカル(3.5倍)＆スコア1.8倍',
+                gaugeMult: 1.55,
+                scoreMult: 1.8,
+                feverScoreMult: 3.8,
+                comboStep: 2,
+                critChance: 0.4,
+                critMult: 3.5,
+                feverDurationMult: 1.25,
+                startGauge: 40,
+                noGaugePenalty: true,
+                autoSolveMs: 0,
+                unlockTitle: '黄金龍の契約者'
+            },
+            {
+                id: 'chronos_ssr',
+                rarity: 'SSR',
+                icon: '⚡',
+                name: '超加速魔導士クロノ',
+                perkText: '1問正解ごとに +3 COMBO＆FEVER持続1.7倍',
+                gaugeMult: 1.55,
+                scoreMult: 1.7,
+                feverScoreMult: 3.5,
+                comboStep: 3,
+                critChance: 0.25,
+                critMult: 2.5,
+                feverDurationMult: 1.7,
+                startGauge: 50,
+                noGaugePenalty: true,
+                autoSolveMs: 0,
+                unlockTitle: '超加速の支配者'
+            },
+            {
+                id: 'phoenix_ssr',
+                rarity: 'SSR',
+                icon: '🔥',
+                name: '紅蓮の不死鳥',
+                perkText: '開幕即FEVER(100%)＆ゲージ増加2.0倍',
+                gaugeMult: 2.0,
+                scoreMult: 1.75,
+                feverScoreMult: 3.6,
+                comboStep: 2,
+                critChance: 0.3,
+                critMult: 3.0,
+                feverDurationMult: 1.4,
+                startGauge: 100,
+                noGaugePenalty: true,
+                autoSolveMs: 0,
+                unlockTitle: '不死鳥の継承者'
+            },
+            {
+                id: 'ufo_ssr',
+                rarity: 'SSR',
+                icon: '🛸',
+                name: '未知との遭遇グレイ',
+                perkText: '超常現象！50%で4倍クリティカル＆+3COMBO',
+                gaugeMult: 1.75,
+                scoreMult: 1.85,
+                feverScoreMult: 4.0,
+                comboStep: 3,
+                critChance: 0.5,
+                critMult: 4.0,
+                feverDurationMult: 1.5,
+                startGauge: 60,
+                noGaugePenalty: true,
+                autoSolveMs: 0,
+                unlockTitle: '宇宙からの侵略者'
+            },
+            {
+                id: 'god_ur',
+                rarity: 'UR',
+                icon: '👑',
+                name: '脳汁覚醒アルテマ神',
+                perkText: 'スコア2.5倍・FEVER5.0倍・60%クリティカル(4倍)',
+                gaugeMult: 2.2,
+                scoreMult: 2.5,
+                feverScoreMult: 5.0,
+                comboStep: 3,
+                critChance: 0.6,
+                critMult: 4.0,
+                feverDurationMult: 1.6,
+                startGauge: 100,
+                noGaugePenalty: true,
+                autoSolveMs: 0,
+                unlockTitle: '【UR】脳汁覚醒の超越神'
+            },
+            {
+                id: 'omega_ur',
+                rarity: 'UR',
+                icon: '🌌',
+                name: '銀河超新星オメガ',
+                perkText: '1問ごとに +5 COMBO・スコア3.0倍・FEVER持続2倍',
+                gaugeMult: 2.2,
+                scoreMult: 3.0,
+                feverScoreMult: 5.5,
+                comboStep: 5,
+                critChance: 0.5,
+                critMult: 4.0,
+                feverDurationMult: 2.0,
+                startGauge: 100,
+                noGaugePenalty: true,
+                autoSolveMs: 0,
+                unlockTitle: '【UR】銀河演算の覇王'
+            },
+            {
+                id: 'valkyrie_ur',
+                rarity: 'UR',
+                icon: '⚔️',
+                name: '戦乙女ヴァルキリー',
+                perkText: '80%超クリティカル(5倍)＆開幕FEVER＆ミス無効',
+                gaugeMult: 2.4,
+                scoreMult: 2.8,
+                feverScoreMult: 6.0,
+                comboStep: 4,
+                critChance: 0.8,
+                critMult: 5.0,
+                feverDurationMult: 1.8,
+                startGauge: 100,
+                noGaugePenalty: true,
+                autoSolveMs: 0,
+                unlockTitle: '【UR】神速の戦乙女'
+            },
+            {
+                id: 'shogun_ur',
+                rarity: 'UR',
+                icon: '🏯',
+                name: '天下統一・算術大将軍',
+                perkText: '1問ごとに +8 COMBO 爆増＆FEVER6.5倍！',
+                gaugeMult: 2.5,
+                scoreMult: 3.2,
+                feverScoreMult: 6.5,
+                comboStep: 8,
+                critChance: 0.65,
+                critMult: 4.5,
+                feverDurationMult: 2.0,
+                startGauge: 100,
+                noGaugePenalty: true,
+                autoSolveMs: 0,
+                unlockTitle: '【UR】天下無双の算術将軍'
+            },
+            {
+                id: 'zeus_lr',
+                rarity: 'LR',
+                icon: '🔱',
+                name: '【LR】演算創世神ゼウス',
+                perkText: '★禁断能力：完全オート自動計算＆100%クリティカル＆FEVER8.0倍！',
+                gaugeMult: 3.0,
+                scoreMult: 4.0,
+                feverScoreMult: 8.0,
+                comboStep: 5,
+                critChance: 1.0,
+                critMult: 5.0,
+                feverDurationMult: 2.2,
+                startGauge: 100,
+                noGaugePenalty: true,
+                autoSolveMs: 360,
+                autoWrong: false,
+                wipeBankOnFinish: false,
+                unlockTitle: '【LR】全知全能の創世神'
+            },
+            {
+                id: 'satan_lr',
+                rarity: 'LR',
+                icon: '😈',
+                name: '【LR】破滅のポンコツ魔王サタン',
+                perkText: '💀最凶ネタ枠：高速オート計算するが【全部間違える】＆終了時に【所持BANKスコア全消滅】！！',
+                gaugeMult: 1.0,
+                scoreMult: 0.0,
+                feverScoreMult: 0.0,
+                comboStep: 0,
+                critChance: 0,
+                critMult: 0.0,
+                feverDurationMult: 1.0,
+                startGauge: 0,
+                noGaugePenalty: false,
+                autoSolveMs: 420,
+                autoWrong: true,
+                wipeBankOnFinish: true,
+                unlockTitle: '【LR】貯蓄全消滅の被害者'
+            }
+        ];
+
+        const PRAISE_WORDS = [
+            "GENIUS!! 天才の閃き！",
+            "UNSTOPPABLE!! 止まらない！",
+            "GODLIKE!! 脳が覚醒してる！",
+            "LIGHTSPEED!! 光速の暗算力！",
+            "EXCELLENT!! 完璧すぎる！",
+            "INSANE!! シナプス全開！",
+            "FANTASTIC!! 脳汁ドバドバ！"
+        ];
+
+        const RANKS = [
+            { minScore: 0,     title: '駆け出し計算士',     comment: 'まずは肩慣らし！コンボを繋げて自動FEVERを目指そう！' },
+            { minScore: 1500,  title: '閃きの暗算ファイター', comment: 'いい調子だ！テンポに乗ってきた脳の回転が気持ちいい！' },
+            { minScore: 4000,  title: '音速の計算マスター',   comment: '素晴らしい集中力！シナプスがバチバチにスパークしている！' },
+            { minScore: 8000,  title: '脳汁オーバーロード神', comment: '人間を超越した演算速度！もはや電卓すら置き去りにする領域だ！' },
+            { minScore: 15000, title: '宇宙真理の超越者',     comment: '伝説級のスコア達成！！全宇宙の数字がお前を祝福している！！' }
+        ];
+
+        // プレイヤーデータ（localStorage保存対応）
+        let playerData = {
+            name: '脳汁チャレンジャー',
+            bankScore: 0,
+            ownedChars: ['robo_n'],
+            selectedCharId: 'robo_n',
+            unlockedTitles: ['駆け出し計算士'],
+            equippedTitle: '駆け出し計算士',
+            redeemedCodes: [],
+            gachaPity: 0
+        };
+
+        function loadPlayerData() {
+            try {
+                const raw = localStorage.getItem('dopamine_math_save_v2');
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    playerData = { ...playerData, ...parsed };
+                    if (!Array.isArray(playerData.redeemedCodes)) playerData.redeemedCodes = [];
+                    if (typeof playerData.gachaPity !== 'number') playerData.gachaPity = 0;
+                }
+            } catch (e) {}
+        }
+
+        function savePlayerData() {
+            try {
+                localStorage.setItem('dopamine_math_save_v2', JSON.stringify(playerData));
+            } catch (e) {}
+        }
+
+        function unlockTitle(titleStr) {
+            if (titleStr && !playerData.unlockedTitles.includes(titleStr)) {
+                playerData.unlockedTitles.push(titleStr);
+            }
+        }
+
+        function refreshMetaUI() {
+            document.getElementById('headerPlayerName').textContent = playerData.name;
+            document.getElementById('startPlayerName').textContent = playerData.name;
+            document.getElementById('rankBadge').textContent = playerData.equippedTitle;
+            document.getElementById('startPlayerTitle').textContent = `🎖 ${playerData.equippedTitle}`;
+            document.getElementById('bankScoreDisplay').textContent = playerData.bankScore.toLocaleString();
+            document.getElementById('gachaBankDisplay').textContent = playerData.bankScore.toLocaleString();
+            document.getElementById('gachaCountHint').textContent = `${Math.floor(playerData.bankScore / 1000).toLocaleString()}回分`;
+            document.getElementById('ownedCountText').textContent = `${playerData.ownedChars.length}/${ASSIST_ROSTER.length}`;
+
+            const btn1 = document.getElementById('pullGacha1Btn');
+            const btn10 = document.getElementById('pullGacha10Btn');
+            const btn100 = document.getElementById('pullGacha100Btn');
+            const btn1000 = document.getElementById('pullGacha1000Btn');
+            if (btn1) btn1.disabled = playerData.bankScore < 1000;
+            if (btn10) btn10.disabled = playerData.bankScore < 10000;
+            if (btn100) btn100.disabled = playerData.bankScore < 100000;
+            if (btn1000) btn1000.disabled = playerData.bankScore < 1000000;
+
+            const pity = playerData.gachaPity || 0;
+            const remain = 1000 - pity;
+            const pityText = document.getElementById('pityCounterText');
+            const pityBar = document.getElementById('pityBar');
+            if (pityText) pityText.textContent = `あと ${remain} 連 (${pity}/1000)`;
+            if (pityBar) pityBar.style.width = `${Math.min(100, (pity / 1000) * 100)}%`;
+
+            renderAssistGrid();
+        }
+
+        function renderAssistGrid() {
+            const grid = document.getElementById('assistGrid');
+            if (!grid) return;
+            grid.innerHTML = '';
+
+            ASSIST_ROSTER.forEach(char => {
+                const owned = playerData.ownedChars.includes(char.id);
+                const selected = playerData.selectedCharId === char.id;
+                const rCfg = RARITY_CONFIG[char.rarity];
+
+                const btn = document.createElement('button');
+                if (!owned) {
+                    btn.className = "p-1.5 rounded-xl border border-slate-800 bg-slate-950/60 text-slate-600 text-center opacity-60 cursor-not-allowed flex flex-col items-center justify-center";
+                    btn.innerHTML = `
+                        <span class="text-[9px] font-black px-1.5 rounded bg-slate-800 text-slate-500">${char.rarity}</span>
+                        <div class="text-lg my-0.5">🔒</div>
+                        <div class="text-[9px] font-bold truncate w-full">未所持</div>
+                    `;
+                } else {
+                    btn.className = selected
+                        ? `p-1.5 rounded-xl border-2 ${rCfg.border} bg-slate-800 shadow-[0_0_12px_rgba(251,191,36,0.35)] text-center cursor-pointer transition flex flex-col items-center justify-center`
+                        : `p-1.5 rounded-xl border border-slate-700 bg-slate-900/90 hover:border-slate-500 text-center cursor-pointer transition flex flex-col items-center justify-center`;
+                    btn.innerHTML = `
+                        <span class="text-[9px] font-black px-1.5 rounded ${rCfg.badgeBg}">${char.rarity}</span>
+                        <div class="text-xl my-0.5">${char.icon}</div>
+                        <div class="font-bold text-[10px] ${rCfg.text} truncate w-full">${char.name}</div>
+                        <div class="text-[8px] text-slate-300 leading-tight line-clamp-2 mt-0.5">${char.perkText}</div>
+                    `;
+                    btn.addEventListener('click', () => {
+                        playerData.selectedCharId = char.id;
+                        savePlayerData();
+                        renderAssistGrid();
+                    });
+                }
+                grid.appendChild(btn);
+            });
+        }
+
+        function renderTitleList() {
+            const container = document.getElementById('titleListContainer');
+            if (!container) return;
+            container.innerHTML = '';
+
+            playerData.unlockedTitles.forEach(title => {
+                const isEquipped = playerData.equippedTitle === title;
+                const btn = document.createElement('button');
+                btn.className = isEquipped
+                    ? "w-full text-left px-3 py-2 rounded-xl bg-amber-500/20 border-2 border-amber-400 text-amber-300 font-impact text-xs flex items-center justify-between cursor-pointer"
+                    : "w-full text-left px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 hover:border-slate-600 text-slate-300 font-bold text-xs flex items-center justify-between cursor-pointer";
+                btn.innerHTML = `
+                    <span>🎖 ${title}</span>
+                    <span class="text-[10px]">${isEquipped ? '装備中✔' : '選択'}</span>
+                `;
+                btn.addEventListener('click', () => {
+                    playerData.equippedTitle = title;
+                    savePlayerData();
+                    refreshMetaUI();
+                    renderTitleList();
+                });
+                container.appendChild(btn);
+            });
+        }
+
+        // ゲーム状態変数
+        let difficulty = 'easy';
+        let score = 0;
+        let combo = 0;
+        let maxCombo = 0;
+        let solvedCount = 0;
+        let feverGauge = 0;
+        let feverCount = 0;
+        let isFever = false;
+        let timeLeft = 40.0;
+        let isPlaying = false;
+        let soundEnabled = true;
+
+        let currentAnswer = 0;
+        let currentInput = "";
+        let lastQuestionStr = "";
+        let gameTimer = null;
+        let feverTimer = null;
+        let autoSolveTimer = null;
+        // DOM要素
+        const startScreen = document.getElementById('startScreen');
+        const playScreen = document.getElementById('playScreen');
+        const resultScreen = document.getElementById('resultScreen');
+
+        const scoreDisplay = document.getElementById('scoreDisplay');
+        const bankScoreDisplay = document.getElementById('bankScoreDisplay');
+        const timeDisplay = document.getElementById('timeDisplay');
+        const rankBadge = document.getElementById('rankBadge');
+        const feverBar = document.getElementById('feverBar');
+        const feverLabel = document.getElementById('feverLabel');
+        const comboText = document.getElementById('comboText');
+
+        const problemCard = document.getElementById('problemCard');
+        const praiseBanner = document.getElementById('praiseBanner');
+        const questionText = document.getElementById('questionText');
+        const userInputDisplay = document.getElementById('userInputDisplay');
+
+        const flashLayer = document.getElementById('flashLayer');
+        const comboPopupLayer = document.getElementById('comboPopupLayer');
+        const feverCutinOverlay = document.getElementById('feverCutinOverlay');
+        const feverCutinCard = document.getElementById('feverCutinCard');
+        const cutinAssistBadge = document.getElementById('cutinAssistBadge');
+        const soundBtn = document.getElementById('soundBtn');
+
+        const fxCanvas = document.getElementById('fxCanvas');
+        const fxCtx = fxCanvas.getContext('2d');
+
+        function getActiveAssist() {
+            return ASSIST_ROSTER.find(c => c.id === playerData.selectedCharId) || ASSIST_ROSTER[0];
+        }
+
+        // ==========================================
+        // ガチャ抽選ロジック（激渋確率・LR 0.0001% & 1000連天井確定！）
+        // ==========================================
+        function rollOneCharacter(forceLR = false) {
+            if (forceLR) {
+                const lrPool = ASSIST_ROSTER.filter(c => c.rarity === 'LR');
+                return lrPool[Math.floor(Math.random() * lrPool.length)];
+            }
+            const roll = Math.random() * 100;
+            let chosenRarity = 'N';
+            if (roll < 0.0001) chosenRarity = 'LR';       // 0.0001%（100万分の1！）
+            else if (roll < 0.6001) chosenRarity = 'UR';  // 0.6%
+            else if (roll < 3.6001) chosenRarity = 'SSR'; // 3.0%
+            else if (roll < 13.6001) chosenRarity = 'SR'; // 10.0%
+            else if (roll < 41.6001) chosenRarity = 'R';  // 28.0%
+            else chosenRarity = 'N';                      // 58.3999%
+
+            const pool = ASSIST_ROSTER.filter(c => c.rarity === chosenRarity);
+            return pool[Math.floor(Math.random() * pool.length)];
+        }
+
+        function pullCharacterGacha(count = 1) {
+            const cost = count * 1000;
+            if (playerData.bankScore < cost) return;
+            playerData.bankScore -= cost;
+            savePlayerData();
+            refreshMetaUI();
+
+            const capsule = document.getElementById('gachaCapsuleIcon');
+            const rarityBadge = document.getElementById('gachaRarityBadge');
+            const nameEl = document.getElementById('gachaCharName');
+            const perkEl = document.getElementById('gachaCharPerk');
+            const multiList = document.getElementById('multiGachaList');
+
+            rarityBadge.classList.add('hidden');
+            multiList.classList.add('hidden');
+            multiList.innerHTML = '';
+            capsule.textContent = '🔮';
+            capsule.classList.add('gacha-spinning');
+            nameEl.className = 'font-impact text-xl text-white';
+            nameEl.textContent = `${count}連召喚中...!!`;
+            perkEl.textContent = '脳汁波動を極限まで収束しています...';
+
+            setTimeout(() => {
+                capsule.classList.remove('gacha-spinning');
+
+                const results = [];
+                let newCount = 0;
+                let refundTotal = 0;
+                let pityTriggered = false;
+                const rarityOrder = { LR: 6, UR: 5, SSR: 4, SR: 3, R: 2, N: 1 };
+
+                for (let i = 0; i < count; i++) {
+                    playerData.gachaPity = (playerData.gachaPity || 0) + 1;
+                    const isPity = playerData.gachaPity >= 1000;
+                    const wonChar = rollOneCharacter(isPity);
+
+                    if (wonChar.rarity === 'LR') {
+                        playerData.gachaPity = 0;
+                        if (isPity) pityTriggered = true;
+                    }
+
+                    const isNew = !playerData.ownedChars.includes(wonChar.id);
+                    if (isNew) {
+                        playerData.ownedChars.push(wonChar.id);
+                        unlockTitle(wonChar.unlockTitle);
+                        newCount++;
+                    } else {
+                        refundTotal += 300;
+                    }
+                    results.push({ char: wonChar, isNew, isPity });
+                }
+
+                // 最もレア度が高いキャラをピックアップ表示＆自動セット
+                results.sort((a, b) => rarityOrder[b.char.rarity] - rarityOrder[a.char.rarity]);
+                const best = results[0].char;
+                if (results.some(r => r.isNew)) {
+                    const bestNew = results.find(r => r.isNew).char;
+                    playerData.selectedCharId = bestNew.id;
+                }
+
+                playerData.bankScore += refundTotal;
+                savePlayerData();
+                refreshMetaUI();
+
+                const rCfg = RARITY_CONFIG[best.rarity];
+                capsule.textContent = best.icon;
+                rarityBadge.className = `inline-block px-3 py-0.5 rounded-full text-xs font-black tracking-wider mb-1 ${rCfg.badgeBg}`;
+
+                if (count === 1) {
+                    const isNew = results[0].isNew;
+                    rarityBadge.textContent = `${best.rarity} ${pityTriggered ? '👑天井LR確定!! ' : ''}${isNew ? '★NEW!!' : '(重複 +300PTS還元)'}`;
+                    rarityBadge.classList.remove('hidden');
+                    nameEl.className = `font-impact text-2xl ${rCfg.text}`;
+                    nameEl.textContent = best.name;
+                    perkEl.textContent = `特性：${best.perkText}` + (isNew ? ` / 称号「${best.unlockTitle}」獲得！` : '');
+                } else {
+                    rarityBadge.textContent = `${pityTriggered ? '👑1000連天井LR確定!! ' : ''}最高レア ${best.rarity} 排出！ (新規 ${newCount}体 / 還元 +${refundTotal.toLocaleString()}PTS)`;
+                    rarityBadge.classList.remove('hidden');
+                    nameEl.className = `font-impact text-xl ${rCfg.text}`;
+                    nameEl.textContent = `${count}連結果：${best.name} ほか！`;
+                    perkEl.textContent = best.perkText;
+
+                    // 上位25体までアイコン一覧表示
+                    multiList.classList.remove('hidden');
+                    results.slice(0, 25).forEach(item => {
+                        const cfg = RARITY_CONFIG[item.char.rarity];
+                        const cell = document.createElement('div');
+                        cell.className = `p-1 rounded-lg bg-slate-900 border ${cfg.border} flex flex-col items-center relative`;
+                        cell.innerHTML = `
+                            ${item.isNew ? '<span class="absolute -top-1 -right-1 bg-rose-500 text-white text-[8px] font-black px-1 rounded">NEW</span>' : ''}
+                            <span class="text-lg">${item.char.icon}</span>
+                            <span class="text-[8px] font-black ${cfg.text}">${item.char.rarity}</span>
+                        `;
+                        multiList.appendChild(cell);
+                    });
+                }
+
+                playFeverStartSE();
+                const isHigh = best.rarity === 'LR' || best.rarity === 'UR' || best.rarity === 'SSR';
+                spawnBurst(window.innerWidth / 2, window.innerHeight / 2, isHigh ? 130 : 45, true);
+            }, 650);
+        }
+
+        // ==========================================
+        // シリアルコード引き換え処理
+        // ==========================================
+        function redeemSerialCode() {
+            const inputEl = document.getElementById('serialCodeInput');
+            const feedbackEl = document.getElementById('serialFeedback');
+            const code = inputEl.value.trim().toUpperCase();
+
+            if (!code) {
+                feedbackEl.className = "text-[11px] font-bold text-rose-400 mt-1";
+                feedbackEl.textContent = "コードを入力してください！";
+                return;
+            }
+
+            if (code === 'GODMATH2026') {
+                if (playerData.redeemedCodes.includes(code)) {
+                    feedbackEl.className = "text-[11px] font-bold text-amber-300 mt-1";
+                    feedbackEl.textContent = "※このシリアルコードは既に使用済みです！";
+                    return;
+                }
+                playerData.redeemedCodes.push(code);
+                playerData.bankScore += 10000000000;
+                unlockTitle('100億の富豪計算神');
+                savePlayerData();
+                refreshMetaUI();
+                renderTitleList();
+
+                inputEl.value = '';
+                feedbackEl.className = "text-[11px] font-bold text-emerald-400 mt-1";
+                feedbackEl.textContent = "🎉 成功！10,000,000,000 PTS（100億）を獲得しました！";
+                playFeverStartSE();
+                spawnBurst(window.innerWidth / 2, window.innerHeight / 2, 120, true);
+            } else {
+                feedbackEl.className = "text-[11px] font-bold text-rose-400 mt-1";
+                feedbackEl.textContent = "❌ 無効なシリアルコードです。（ヒント: GODMATH2026）";
+            }
+        }
+
+        // ==========================================
+        // サウンドシステム（Tone.js）
+        // ==========================================
+        const PENTA_NOTES = ["C4", "D4", "E4", "G4", "A4", "C5", "D5", "E5", "G5", "A5", "C6"];
+        let synth = null;
+        let feverSynth = null;
+
+        function initAudio() {
+            if (!synth && typeof Tone !== 'undefined') {
+                synth = new Tone.PolySynth(Tone.Synth, {
+                    oscillator: { type: "triangle" },
+                    envelope: { attack: 0.005, decay: 0.15, sustain: 0.05, release: 0.25 }
+                }).toDestination();
+                synth.volume.value = -6;
+
+                feverSynth = new Tone.PolySynth(Tone.Synth, {
+                    oscillator: { type: "sawtooth" },
+                    envelope: { attack: 0.01, decay: 0.2, sustain: 0.1, release: 0.4 }
+                }).toDestination();
+                feverSynth.volume.value = -8;
+            }
+        }
+
+        function playCorrectSE(currentCombo, fever) {
+            if (!soundEnabled) return;
+            try {
+                initAudio();
+                if (Tone.context.state !== 'running') Tone.start();
+                const idx = Math.min(currentCombo - 1, PENTA_NOTES.length - 1);
+                const note = PENTA_NOTES[idx];
+                const harmony = PENTA_NOTES[Math.min(idx + 2, PENTA_NOTES.length - 1)];
+                const now = Tone.now();
+                synth.triggerAttackRelease(note, "16n", now);
+                if (currentCombo >= 5 || fever) {
+                    feverSynth.triggerAttackRelease([note, harmony, "C6"], "16n", now + 0.03);
+                }
+            } catch (e) {}
+        }
+
+        function playWrongSE() {
+            if (!soundEnabled) return;
+            try {
+                initAudio();
+                if (Tone.context.state !== 'running') Tone.start();
+                synth.triggerAttackRelease(["C3", "Db3"], "16n");
+            } catch (e) {}
+        }
+
+        function playFeverStartSE() {
+            if (!soundEnabled) return;
+            try {
+                initAudio();
+                if (Tone.context.state !== 'running') Tone.start();
+                const now = Tone.now();
+                feverSynth.triggerAttackRelease(["C4", "E4", "G4", "C5"], "16n", now);
+                feverSynth.triggerAttackRelease(["D4", "F#4", "A4", "D5"], "16n", now + 0.09);
+                feverSynth.triggerAttackRelease(["E4", "G#4", "B4", "E5", "G#5"], "4n", now + 0.18);
+            } catch (e) {}
+        }
+
+        // ==========================================
+        // パーティクル＆ド派手コンボエフェクトシステム
+        // ==========================================
+        let particles = [];
+
+        function resizeFxCanvas() {
+            fxCanvas.width = window.innerWidth;
+            fxCanvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeFxCanvas);
+        resizeFxCanvas();
+
+        function spawnBurst(x, y, count = 30, rainbow = false) {
+            const palette = rainbow
+                ? ['#ff006e', '#ffbe0b', '#00f5d4', '#8338ec', '#3a86ff', '#fb5607', '#ffffff']
+                : ['#34d399', '#38bdf8', '#fbbf24', '#f472b6', '#ffffff'];
+
+            for (let i = 0; i < count; i++) {
+                const angle = Math.random() * Math.PI * 2;
+                const speed = (rainbow ? 4 : 2.5) + Math.random() * (rainbow ? 12 : 8);
+                particles.push({
+                    x,
+                    y,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed - 2,
+                    size: (rainbow ? 4 : 3) + Math.random() * 5,
+                    color: palette[Math.floor(Math.random() * palette.length)],
+                    alpha: 1,
+                    decay: 0.018 + Math.random() * 0.02,
+                    gravity: 0.25
+                });
+            }
+        }
+
+        function triggerFlash(bgStyle) {
+            flashLayer.style.background = bgStyle;
+            flashLayer.classList.remove('flash-overlay');
+            void flashLayer.offsetWidth;
+            flashLayer.classList.add('flash-overlay');
+        }
+
+        function spawnShockwave(x, y, color) {
+            const ring = document.createElement('div');
+            ring.className = 'shockwave-ring';
+            ring.style.left = `${x}px`;
+            ring.style.top = `${y}px`;
+            ring.style.borderColor = color;
+            document.body.appendChild(ring);
+            setTimeout(() => ring.remove(), 600);
+        }
+
+        // 斜めに走る閃光レーザー斬撃エフェクト
+        function spawnLaserSlash(x, y, color) {
+            const laser = document.createElement('div');
+            laser.className = 'laser-line';
+            const deg = (Math.random() * 140 - 70).toFixed(1);
+            laser.style.setProperty('--rot', `${deg}deg`);
+            laser.style.left = `${x}px`;
+            laser.style.top = `${y}px`;
+            laser.style.backgroundColor = color;
+            laser.style.color = color;
+            document.body.appendChild(laser);
+            setTimeout(() => laser.remove(), 450);
+        }
+
+        // 正解時の超ド派手コンボ爆発ポップアップ
+        function showMegaComboPopup(comboNum, fever) {
+            comboPopupLayer.innerHTML = '';
+            const wrap = document.createElement('div');
+            wrap.className = 'combo-boom-anim text-center select-none';
+
+            let colorStyle = 'text-amber-300';
+            let subTag = 'NICE CHAIN!!';
+            let multText = '';
+            if (comboNum >= 20 || fever) {
+                colorStyle = 'text-rainbow';
+                subTag = '🔥 LIMIT BREAK OVERDRIVE 🔥';
+                multText = 'MAX VOLTAGE!!';
+            } else if (comboNum >= 10) {
+                colorStyle = 'text-pink-400';
+                subTag = '⚡ HYPER VOLTAGE ⚡';
+                multText = 'SUPER RUSH!!';
+            } else if (comboNum >= 5) {
+                colorStyle = 'text-cyan-300';
+                subTag = '✨ SPEED BOOST ✨';
+            }
+
+            wrap.innerHTML = `
+                <div class="text-xs sm:text-sm font-black tracking-[0.22em] text-white drop-shadow-[0_2px_8px_rgba(0,0,0,1)]">${subTag}</div>
+                <div class="font-cyber text-6xl sm:text-8xl font-black ${colorStyle} drop-shadow-[0_8px_20px_rgba(0,0,0,0.95)] leading-none">
+                    ${comboNum}<span class="font-impact text-2xl sm:text-4xl ml-1">COMBO!!</span>
+                </div>
+                ${multText ? `<div class="font-impact text-sm sm:text-lg text-amber-200 tracking-widest mt-0.5 drop-shadow-[0_2px_6px_rgba(0,0,0,1)]">${multText}</div>` : ''}
+            `;
+            comboPopupLayer.appendChild(wrap);
+        }
+
+        function showFloatingScore(text, colorClass) {
+            const el = document.createElement('div');
+            el.className = `floating-text font-impact text-xl sm:text-2xl ${colorClass} drop-shadow-[0_2px_6px_rgba(0,0,0,0.9)]`;
+            el.textContent = text;
+            const rect = problemCard.getBoundingClientRect();
+            el.style.left = `${rect.left + rect.width / 2 + (Math.random() * 80 - 40)}px`;
+            el.style.top = `${rect.top + 10}px`;
+            document.body.appendChild(el);
+            setTimeout(() => el.remove(), 750);
+        }
+
+        function updateFxLoop() {
+            fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
+            for (let i = particles.length - 1; i >= 0; i--) {
+                const p = particles[i];
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += p.gravity;
+                p.vx *= 0.97;
+                p.alpha -= p.decay;
+
+                if (p.alpha <= 0) {
+                    particles.splice(i, 1);
+                    continue;
+                }
+
+                fxCtx.save();
+                fxCtx.globalAlpha = p.alpha;
+                fxCtx.fillStyle = p.color;
+                fxCtx.beginPath();
+                fxCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                fxCtx.fill();
+                fxCtx.restore();
+            }
+            requestAnimationFrame(updateFxLoop);
+        }
+
+        // ==========================================
+        // 問題生成ロジック
+        // ==========================================
+        function randInt(min, max) {
+            return Math.floor(Math.random() * (max - min + 1)) + min;
+        }
+
+        function generateQuestion() {
+            let a, b, op, ans, qStr;
+
+            do {
+                if (difficulty === 'easy') {
+                    op = Math.random() < 0.55 ? '+' : '-';
+                    if (op === '+') {
+                        a = randInt(1, 9);
+                        b = randInt(1, 9);
+                        ans = a + b;
+                    } else {
+                        a = randInt(3, 15);
+                        b = randInt(1, a);
+                        ans = a - b;
+                    }
+                    qStr = `${a} ${op} ${b} = ?`;
+                } else if (difficulty === 'normal') {
+                    const type = randInt(0, 3);
+                    if (type === 0) {
+                        a = randInt(11, 49);
+                        b = randInt(6, 39);
+                        ans = a + b;
+                        qStr = `${a} + ${b} = ?`;
+                    } else if (type === 1) {
+                        a = randInt(20, 75);
+                        b = randInt(5, a - 1);
+                        ans = a - b;
+                        qStr = `${a} - ${b} = ?`;
+                    } else if (type === 2) {
+                        a = randInt(2, 9);
+                        b = randInt(2, 9);
+                        ans = a * b;
+                        qStr = `${a} × ${b} = ?`;
+                    } else {
+                        b = randInt(2, 9);
+                        ans = randInt(2, 9);
+                        a = b * ans;
+                        qStr = `${a} ÷ ${b} = ?`;
+                    }
+                } else {
+                    const type = randInt(0, 2);
+                    if (type === 0) {
+                        a = randInt(25, 99);
+                        b = randInt(25, 99);
+                        ans = a + b;
+                        qStr = `${a} + ${b} = ?`;
+                    } else if (type === 1) {
+                        a = randInt(50, 140);
+                        b = randInt(18, a - 10);
+                        ans = a - b;
+                        qStr = `${a} - ${b} = ?`;
+                    } else {
+                        a = randInt(11, 19);
+                        b = randInt(3, 9);
+                        ans = a * b;
+                        qStr = `${a} × ${b} = ?`;
+                    }
+                }
+            } while (qStr === lastQuestionStr);
+
+            lastQuestionStr = qStr;
+            currentAnswer = ans;
+            currentInput = "";
+            questionText.textContent = qStr;
+            questionText.classList.remove('animate-pop');
+            void questionText.offsetWidth;
+            questionText.classList.add('animate-pop');
+            updateInputDisplay();
+        }
+
+        function updateInputDisplay() {
+            if (currentInput === "") {
+                userInputDisplay.textContent = "_";
+                userInputDisplay.classList.add('animate-pulse');
+            } else {
+                userInputDisplay.textContent = currentInput;
+                userInputDisplay.classList.remove('animate-pulse');
+            }
+        }
+
+        // ==========================================
+        // 自動フィーバー発動システム
+        // ==========================================
+        function activateFever() {
+            if (isFever) return;
+            isFever = true;
+            feverCount++;
+            feverGauge = 100;
+            playFeverStartSE();
+
+            const assist = getActiveAssist();
+            let bonusDesc = `${assist.icon} ${assist.name}：スコア${assist.feverScoreMult}倍ブースト！`;
+            if (assist.feverDurationMult > 1.0) {
+                bonusDesc += `＆FEVER持続${assist.feverDurationMult}倍！`;
+            }
+
+            problemCard.classList.add('fever-mode-card');
+            document.body.classList.add('overdrive-bg');
+            feverLabel.innerHTML = `<span class="text-rainbow font-impact text-xs">🔥 AUTO FEVER TIME!! スコア${assist.feverScoreMult}倍!! 🔥</span>`;
+            praiseBanner.textContent = "🌈 LIMIT BREAK FEVER!! 全回路フル稼働!! 🌈";
+
+            triggerFlash('linear-gradient(135deg, rgba(255,0,128,0.85), rgba(255,230,0,0.85), rgba(0,245,212,0.85))');
+            const cx = window.innerWidth / 2;
+            const cy = window.innerHeight / 2.5;
+            spawnShockwave(cx, cy, '#ffbe0b');
+            setTimeout(() => spawnShockwave(cx, cy, '#ff006e'), 70);
+            setTimeout(() => spawnShockwave(cx, cy, '#00f5d4'), 140);
+            setTimeout(() => spawnShockwave(cx, cy, '#ffffff'), 210);
+
+            spawnLaserSlash(cx, cy, '#ffbe0b');
+            spawnLaserSlash(cx, cy, '#00f5d4');
+            spawnLaserSlash(cx, cy, '#ff006e');
+
+            spawnBurst(cx, cy, 130, true);
+            spawnBurst(window.innerWidth * 0.2, window.innerHeight * 0.3, 70, true);
+            spawnBurst(window.innerWidth * 0.8, window.innerHeight * 0.3, 70, true);
+
+            document.body.classList.remove('mega-shake', 'shake');
+            void document.body.offsetWidth;
+            document.body.classList.add('mega-shake');
+
+            cutinAssistBadge.textContent = bonusDesc;
+            feverCutinOverlay.classList.remove('hidden');
+            feverCutinOverlay.classList.add('flex');
+            feverCutinCard.classList.remove('god-cutin-active');
+            void feverCutinCard.offsetWidth;
+            feverCutinCard.classList.add('god-cutin-active');
+            setTimeout(() => {
+                feverCutinOverlay.classList.add('hidden');
+                feverCutinOverlay.classList.remove('flex');
+            }, 1150);
+
+            const drainPerTick = 1.25 / (assist.feverDurationMult || 1.0);
+            clearInterval(feverTimer);
+            feverTimer = setInterval(() => {
+                if (!isPlaying) {
+                    clearInterval(feverTimer);
+                    return;
+                }
+                feverGauge -= drainPerTick;
+                if (feverGauge <= 0) {
+                    feverGauge = 0;
+                    endFever();
+                }
+                feverBar.style.width = `${feverGauge}%`;
+            }, 100);
+        }
+
+        function endFever() {
+            isFever = false;
+            clearInterval(feverTimer);
+            problemCard.classList.remove('fever-mode-card');
+            document.body.classList.remove('overdrive-bg');
+            feverLabel.textContent = "⚡ AUTO FEVER GAUGE (100%で自動覚醒！)";
+            feverBar.style.width = `${feverGauge}%`;
+        }
+
+        // ==========================================
+        // 入力＆オート判定ロジック
+        // ==========================================
+        function handleDigitInput(digit) {
+            if (!isPlaying) return;
+            const targetStr = String(currentAnswer);
+            if (currentInput.length >= targetStr.length) return;
+
+            currentInput += digit;
+            updateInputDisplay();
+
+            if (currentInput.length === targetStr.length) {
+                if (parseInt(currentInput, 10) === currentAnswer) {
+                    onCorrectAnswer();
+                } else {
+                    onWrongAnswer();
+                }
+            }
+        }
+
+        function onCorrectAnswer() {
+            const assist = getActiveAssist();
+            solvedCount++;
+            combo += (assist.comboStep || 1);
+            if (combo > maxCombo) maxCombo = combo;
+
+            // クリティカル判定
+            const isCrit = Math.random() < (assist.critChance || 0);
+            const critApplied = isCrit ? (assist.critMult || 2.0) : 1.0;
+
+            // スコア計算（アシスト特性＋クリティカル反映）
+            const diffMult = difficulty === 'easy' ? 1 : (difficulty === 'normal' ? 1.5 : 2.2);
+            const comboBonus = Math.min(combo * 25, 650);
+            const feverMult = isFever ? assist.feverScoreMult : 1;
+            const gained = Math.round((100 + comboBonus) * diffMult * assist.scoreMult * feverMult * critApplied);
+            score += gained;
+
+            const bonusLabel = isCrit ? ` 💥CRIT!!` : (assist.comboStep > 1 ? ` ⚡+${assist.comboStep}COMBO!` : "");
+
+            // フィーバーゲージ加算＆100%到達で即・自動発動！
+            if (!isFever) {
+                const gaugeGain = Math.round(18 * assist.gaugeMult);
+                feverGauge = Math.min(100, feverGauge + gaugeGain);
+                feverBar.style.width = `${feverGauge}%`;
+                if (feverGauge >= 100) {
+                    activateFever();
+                }
+            } else {
+                feverGauge = Math.min(100, feverGauge + 6);
+                feverBar.style.width = `${feverGauge}%`;
+            }
+
+            const rect = problemCard.getBoundingClientRect();
+            const cx = rect.left + rect.width / 2;
+            const cy = rect.top + rect.height / 2;
+
+            playCorrectSE(combo, isFever || isCrit);
+            triggerFlash(isFever ? 'rgba(255, 0, 128, 0.42)' : (isCrit ? 'rgba(251, 191, 36, 0.45)' : 'rgba(56, 189, 248, 0.32)'));
+            spawnShockwave(cx, cy, isFever ? '#ff006e' : (isCrit ? '#fbbf24' : '#34d399'));
+            if (combo >= 5 || isFever || isCrit) {
+                spawnLaserSlash(cx, cy, isFever ? '#ffbe0b' : (isCrit ? '#f43f5e' : '#38bdf8'));
+                if (isFever || isCrit) spawnLaserSlash(cx, cy, '#00f5d4');
+            }
+            spawnBurst(cx, cy, (isFever || isCrit) ? 95 : 55, isFever || isCrit || combo >= 10);
+
+            // 超派手コンボ演出＆スコアポップアップ
+            showMegaComboPopup(combo, isFever || isCrit);
+            showFloatingScore(`+${gained.toLocaleString()}${bonusLabel}`, isCrit ? "text-amber-300" : (isFever ? "text-pink-400" : "text-emerald-300"));
+
+            // 画面シェイク（高コンボやフィーバー・クリティカル時はメガシェイク発動！）
+            document.body.classList.remove('shake', 'mega-shake');
+            void document.body.offsetWidth;
+            document.body.classList.add((isFever || isCrit || combo >= 15) ? 'mega-shake' : 'shake');
+
+            if (!isFever) {
+                praiseBanner.textContent = isCrit
+                    ? `💥 CRITICAL HIT!! ${assist.critMult}倍ダメージスコア!! 💥`
+                    : PRAISE_WORDS[Math.floor(Math.random() * PRAISE_WORDS.length)];
+            }
+
+            updateHUD();
+            generateQuestion();
+        }
+
+        function onWrongAnswer() {
+            playWrongSE();
+            combo = 0;
+            const assist = getActiveAssist();
+            if (!isFever && !assist.noGaugePenalty) {
+                feverGauge = Math.max(0, feverGauge - 20);
+                feverBar.style.width = `${feverGauge}%`;
+            }
+            praiseBanner.textContent = "MISS!! 切り替えて次いこう！";
+
+            const answerBox = document.getElementById('answerBox');
+            answerBox.classList.replace('border-cyan-400/80', 'border-rose-500');
+            setTimeout(() => {
+                answerBox.classList.replace('border-rose-500', 'border-cyan-400/80');
+            }, 220);
+
+            currentInput = "";
+            updateInputDisplay();
+            updateHUD();
+        }
+
+        function updateHUD() {
+            scoreDisplay.textContent = score.toLocaleString();
+            comboText.textContent = `${combo} COMBO`;
+        }
+
+        // ==========================================
+        // ゲーム開始・終了フロー（40.0秒制）
+        // ==========================================
+        function startGame() {
+            initAudio();
+            if (typeof Tone !== 'undefined' && Tone.context.state !== 'running') {
+                Tone.start();
+            }
+
+            const assist = getActiveAssist();
+
+            score = 0;
+            combo = 0;
+            maxCombo = 0;
+            solvedCount = 0;
+            feverGauge = assist.startGauge || 0;
+            feverCount = 0;
+            endFever();
+            feverBar.style.width = `${feverGauge}%`;
+
+            timeLeft = 40.0;
+            isPlaying = true;
+            timeDisplay.textContent = "40.0";
+            timeDisplay.classList.remove('text-rose-400', 'animate-pulse');
+
+            // アシストキャラ情報をプレイ画面に反映
+            const rCfg = RARITY_CONFIG[assist.rarity];
+            document.getElementById('activeAssistIcon').textContent = assist.icon;
+            const rarEl = document.getElementById('activeAssistRarity');
+            rarEl.textContent = assist.rarity;
+            rarEl.className = `text-[9px] font-black px-1 rounded ${rCfg.badgeBg}`;
+            const nameEl = document.getElementById('activeAssistName');
+            nameEl.textContent = assist.name;
+            nameEl.className = `font-impact text-xs ${rCfg.text} truncate`;
+            document.getElementById('activeAssistPerk').textContent = assist.perkText;
+
+            startScreen.classList.add('hidden');
+            resultScreen.classList.add('hidden');
+            playScreen.classList.remove('hidden');
+            playScreen.classList.add('flex');
+
+            updateHUD();
+            generateQuestion();
+            // LRキャラ装備時は完全オート計算タイマー起動！（ゼウスは正解、サタンは全部間違える！）
+            clearInterval(autoSolveTimer);
+            if (assist.autoSolveMs && assist.autoSolveMs > 0) {
+                autoSolveTimer = setInterval(() => {
+                    if (!isPlaying) {
+                        clearInterval(autoSolveTimer);
+                        return;
+                    }
+                    if (assist.autoWrong) {
+                        // ネタLR「ポンコツ魔王サタン」：必ず1ずれた不正解を爆速入力する！
+                        const wrongAns = currentAnswer + 1;
+                        currentInput = String(wrongAns);
+                        updateInputDisplay();
+                        praiseBanner.textContent = "😈 サタン「フハハ！完璧な答えだ！（大嘘）」";
+                        onWrongAnswer();
+                    } else {
+                        currentInput = String(currentAnswer);
+                        updateInputDisplay();
+                        onCorrectAnswer();
+                    }
+                }, assist.autoSolveMs);
+            }
+
+            clearInterval(gameTimer);
+            gameTimer = setInterval(() => {
+                timeLeft -= 0.1;
+                if (timeLeft <= 0) {
+                    timeLeft = 0;
+                    timeDisplay.textContent = "0.0";
+                    finishGame();
+                } else {
+                    timeDisplay.textContent = timeLeft.toFixed(1);
+                    if (timeLeft <= 10) {
+                        timeDisplay.classList.add('text-rose-400', 'animate-pulse');
+                    } else {
+                        timeDisplay.classList.remove('text-rose-400', 'animate-pulse');
+                    }
+                }
+            }, 100);
+        }
+
+        function finishGame() {
+            isPlaying = false;
+            clearInterval(gameTimer);
+            clearInterval(autoSolveTimer);
+            endFever();
+
+            const assist = getActiveAssist();
+            let wipedBank = false;
+
+            if (assist.wipeBankOnFinish) {
+                // ネタLR「ポンコツ魔王サタン」の呪い発動！貯蓄BANKスコアがすべて消滅！
+                playerData.bankScore = 0;
+                wipedBank = true;
+                unlockTitle('【LR】貯蓄全消滅の被害者');
+            } else {
+                // 今回スコアをBANKスコアに加算保存！
+                playerData.bankScore += score;
+            }
+
+            // ランク判定＆称号アンロック
+            let achieved = RANKS[0];
+            for (const r of RANKS) {
+                if (score >= r.minScore) {
+                    achieved = r;
+                    unlockTitle(r.title);
+                }
+            }
+            if (maxCombo >= 25) unlockTitle('25コンボの鬼神');
+            savePlayerData();
+            refreshMetaUI();
+
+            playScreen.classList.add('hidden');
+            playScreen.classList.remove('flex');
+            resultScreen.classList.remove('hidden');
+
+            if (wipedBank) {
+                document.getElementById('finalRankTitle').textContent = "💀 破産・全財産消滅 💀";
+                document.getElementById('finalScore').textContent = "0 PTS (全没収！)";
+                document.getElementById('resultBankTotal').textContent = "0";
+                document.getElementById('finalComment').textContent = "😈 サタン「フハハハ！お前の貯めたスコアは全て闇に還したぞ！！」";
+            } else {
+                document.getElementById('finalRankTitle').textContent = achieved.title;
+                document.getElementById('finalScore').textContent = `+${score.toLocaleString()} PTS`;
+                document.getElementById('resultBankTotal').textContent = playerData.bankScore.toLocaleString();
+                document.getElementById('finalComment').textContent = achieved.comment;
+            }
+            document.getElementById('finalSolved').textContent = `${solvedCount}問`;
+            document.getElementById('finalMaxCombo').textContent = `${maxCombo}`;
+            document.getElementById('finalFeverCount').textContent = `${feverCount}回`;
+
+            playFeverStartSE();
+            spawnBurst(window.innerWidth * 0.3, window.innerHeight * 0.35, 45, true);
+            setTimeout(() => spawnBurst(window.innerWidth * 0.7, window.innerHeight * 0.35, 45, true), 250);
+        }
+
+        // ==========================================
+        // イベントリスナー登録
+        // ==========================================
+        document.querySelectorAll('.diff-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                difficulty = btn.dataset.diff;
+                document.querySelectorAll('.diff-btn').forEach(b => {
+                    b.className = "diff-btn py-2 px-2 rounded-2xl border-2 border-slate-700 bg-slate-800/80 text-slate-300 font-bold text-xs cursor-pointer transition text-center";
+                });
+                if (difficulty === 'easy') {
+                    btn.className = "diff-btn py-2 px-2 rounded-2xl border-2 border-emerald-400 bg-emerald-500/20 text-emerald-300 font-bold text-xs cursor-pointer transition text-center";
+                } else if (difficulty === 'normal') {
+                    btn.className = "diff-btn py-2 px-2 rounded-2xl border-2 border-cyan-400 bg-cyan-500/20 text-cyan-300 font-bold text-xs cursor-pointer transition text-center";
+                } else {
+                    btn.className = "diff-btn py-2 px-2 rounded-2xl border-2 border-pink-500 bg-pink-500/20 text-pink-300 font-bold text-xs cursor-pointer transition text-center";
+                }
+            });
+        });
+
+        document.getElementById('startBtn').addEventListener('click', startGame);
+        document.getElementById('retryBtn').addEventListener('click', startGame);
+        document.getElementById('backTitleBtn').addEventListener('click', () => {
+            resultScreen.classList.add('hidden');
+            startScreen.classList.remove('hidden');
+            refreshMetaUI();
+        });
+
+        // ガチャモーダル操作
+        const gachaModal = document.getElementById('gachaModal');
+        document.getElementById('openGachaBtn').addEventListener('click', () => {
+            refreshMetaUI();
+            gachaModal.classList.remove('hidden');
+            gachaModal.classList.add('flex');
+        });
+        document.getElementById('resultGachaBtn').addEventListener('click', () => {
+            refreshMetaUI();
+            gachaModal.classList.remove('hidden');
+            gachaModal.classList.add('flex');
+        });
+        document.getElementById('closeGachaBtn').addEventListener('click', () => {
+            gachaModal.classList.add('hidden');
+            gachaModal.classList.remove('flex');
+        });
+        document.getElementById('pullGacha1Btn').addEventListener('click', () => pullCharacterGacha(1));
+        document.getElementById('pullGacha10Btn').addEventListener('click', () => pullCharacterGacha(10));
+        document.getElementById('pullGacha100Btn').addEventListener('click', () => pullCharacterGacha(100));
+        document.getElementById('pullGacha1000Btn').addEventListener('click', () => pullCharacterGacha(1000));
+        // プロフィールモーダル操作
+        const profileModal = document.getElementById('profileModal');
+        document.getElementById('openProfileBtn').addEventListener('click', () => {
+            document.getElementById('playerNameInput').value = playerData.name;
+            document.getElementById('serialFeedback').textContent = '';
+            renderTitleList();
+            profileModal.classList.remove('hidden');
+            profileModal.classList.add('flex');
+        });
+        document.getElementById('closeProfileBtn').addEventListener('click', () => {
+            profileModal.classList.add('hidden');
+            profileModal.classList.remove('flex');
+        });
+        document.getElementById('redeemCodeBtn').addEventListener('click', redeemSerialCode);
+        document.getElementById('saveNameBtn').addEventListener('click', () => {
+            const val = document.getElementById('playerNameInput').value.trim();
+            if (val.length > 0) {
+                playerData.name = val;
+                savePlayerData();
+                refreshMetaUI();
+            }
+        });
+
+        // テンキー操作
+        document.querySelectorAll('[data-num]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                handleDigitInput(btn.dataset.num);
+            });
+        });
+
+        document.getElementById('clearBtn').addEventListener('click', () => {
+            if (!isPlaying) return;
+            currentInput = "";
+            updateInputDisplay();
+        });
+
+        document.getElementById('skipBtn').addEventListener('click', () => {
+            if (!isPlaying) return;
+            combo = 0;
+            updateHUD();
+            generateQuestion();
+        });
+
+        // PCキーボード入力対応
+        window.addEventListener('keydown', (e) => {
+            if (!isPlaying) return;
+            if (e.key >= '0' && e.key <= '9') {
+                handleDigitInput(e.key);
+            } else if (e.key === 'Backspace' || e.key === 'Delete') {
+                currentInput = currentInput.slice(0, -1);
+                updateInputDisplay();
+            }
+        });
+
+        soundBtn.addEventListener('click', () => {
+            soundEnabled = !soundEnabled;
+            soundBtn.textContent = soundEnabled ? "🔊" : "🔇";
+        });
+
+        window.onload = function () {
+            loadPlayerData();
+            refreshMetaUI();
+            updateFxLoop();
+        };
+    </script>
+</body>
+</html>
